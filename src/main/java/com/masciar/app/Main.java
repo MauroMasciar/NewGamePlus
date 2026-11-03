@@ -38,7 +38,7 @@ import javax.swing.UnsupportedLookAndFeelException;
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 
 public class Main {
-    public static final String VERSION_APP = "2.1.29";
+    public static final String VERSION_APP = "2.1.30";
     public static PlayerRepository playerRepository;
     public static GameRepository gameRepository;
     public static CategoryRepository categoryRepository;
@@ -71,8 +71,6 @@ public class Main {
 
         // Se inicia la ventana principal
         MainWindow mw = new MainWindow();
-
-        
 
         /*SteamService ss = new SteamService();
         //ss.getAchievementsGame(377160);

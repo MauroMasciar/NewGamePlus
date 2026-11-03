@@ -22,6 +22,7 @@ public class DateUtils {
     public static String getFormattedDateTime() {
         String time, sHour, sMinute, sSecond;
         int hour, minute, second;
+        String monthValue, dayOfMonth;
         hour = LocalTime.now().getHour();
         minute = LocalTime.now().getMinute();
         second = LocalTime.now().getSecond();
@@ -35,7 +36,13 @@ public class DateUtils {
         if(hour < 10) sHour = "0" + hour;
         else sHour = String.valueOf(hour);
 
-        time = LocalDate.now().getYear() + "-" + LocalDate.now().getMonthValue() + "-" + LocalDate.now().getDayOfMonth() + " " + sHour + ":" + sMinute + ":" + sSecond;
+        if(LocalDate.now().getMonthValue() < 10) monthValue = "0" + LocalDate.now().getMonthValue();
+        else monthValue = "" + LocalDate.now().getMonthValue();
+
+        if(LocalDate.now().getDayOfMonth() < 10) dayOfMonth = "0" + LocalDate.now().getDayOfMonth();
+        else dayOfMonth = "" + LocalDate.now().getDayOfMonth();
+
+        time = LocalDate.now().getYear() + "-" + monthValue + "-" + dayOfMonth + " " + sHour + ":" + sMinute + ":" + sSecond;
         return time;
     }
 

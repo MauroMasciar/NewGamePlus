@@ -34,7 +34,6 @@ public class AddSessionManually extends JDialog {
     public AddSessionManually(MainWindow window, boolean modal) {
         super(window, true);
         setTitle("Añadir nueva sesión");
-        setLayout(new GridBagLayout());
         setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         setBounds(100, 80, 400, 170);
 

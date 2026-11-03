@@ -74,7 +74,7 @@ public class HistoryDAO {
 		}
 	}
 
-	public String getLastSessionFromGame(int gameId) {
+	public String getLastSessionFromGame(int gameId) { // TODO: Pasar a PS
 		String query = "SELECT datetime_start FROM games_sessions_history WHERE game_id = " + gameId
 				+ " ORDER BY id DESC LIMIT 1";
 		try (Connection con = DriverManager.getConnection(Utils.DATABASE_URL);
@@ -87,7 +87,7 @@ public class HistoryDAO {
 		return null;
 	}
 
-	public int getLastSessionTimeFromGame(int gameId) {
+	public int getLastSessionTimeFromGame(int gameId) { // TODO: Pasar a PreparedStatement
 		String query = "SELECT seconds FROM games_sessions_history WHERE game_id = " + gameId
 				+ " ORDER BY id DESC LIMIT 1";
 		try (Connection con = DriverManager.getConnection(Utils.DATABASE_URL);
@@ -100,7 +100,7 @@ public class HistoryDAO {
 		return 0;
 	}
 
-	public int getCountSessionsLastMonth(int gameId) {
+	public int getCountSessionsLastMonth(int gameId) { // TODO: Pasar a PreparedStatement
 		String query = "SELECT count(id) AS id FROM games_sessions_history WHERE game_id = " + gameId
 				+ " AND `datetime_start` BETWEEN datetime('now', '-30 day') AND datetime('now');";
 		try (Connection con = DriverManager.getConnection(Utils.DATABASE_URL);

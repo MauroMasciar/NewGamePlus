@@ -2,6 +2,7 @@ package com.masciar.ui;
 
 import com.masciar.app.Main;
 import com.masciar.controller.AchievementHistoryController;
+import com.masciar.controller.AddAchievementManuallyController;
 import com.masciar.controller.AddGameController;
 import com.masciar.controller.AddSessionManuallyController;
 import com.masciar.controller.GameInfoController;
@@ -16,6 +17,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JDesktopPane;
 import javax.swing.JFrame;
+import javax.swing.JInternalFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
@@ -117,6 +119,10 @@ public class MainWindow extends JFrame implements ActionListener, WindowStateLis
         setVisible(true);
     }
 
+    public void addInternalFrame(JInternalFrame frame){
+        desktopPane.add(frame);
+    }
+
     public static void refreshOpenViews() {
         if (generalSummaryController != null)
             generalSummaryController.refresh();
@@ -163,6 +169,9 @@ public class MainWindow extends JFrame implements ActionListener, WindowStateLis
         } else if (e.getSource() == mnuiPlayerAddSession) {
             @SuppressWarnings("unused")
             AddSessionManuallyController addSessionController = new AddSessionManuallyController(this);
+        } else if (e.getSource() == mnuiPlayerAddAchiev) {
+            @SuppressWarnings("unused")
+            AddAchievementManuallyController addAchievementManually = new AddAchievementManuallyController(this);
         } else if (e.getSource() == mnuiHelpAbout) {
             @SuppressWarnings("unused")
             About about = new About(this, true);
