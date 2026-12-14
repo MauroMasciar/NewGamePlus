@@ -147,7 +147,9 @@ public class GamesService { // TODO: Desconectar servicio de la vista, hacerlo p
 
     public DefaultListModel<Game> searchGameModel(String name) {
         DefaultListModel<Game> model = new DefaultListModel<>();
-        Main.gameRepository.games_list.sort(Comparator.comparing(Game::getName, String.CASE_INSENSITIVE_ORDER));
+        if(ConfigService.getProperty("orderGamesListByLastPlayed").equals("1")) Main.gameRepository.games_list.sort(Comparator.comparing(Game::getLastPlayed, Comparator.nullsLast(Comparator.reverseOrder())));
+		else Main.gameRepository.games_list.sort(Comparator.comparing(Game::getName, String.CASE_INSENSITIVE_ORDER));
+        
         for (Game game : Main.gameRepository.games_list) {
             if (game.getName().toLowerCase().contains(name)) {
                 model.addElement(game);

@@ -116,6 +116,10 @@ public class MainWindow extends JFrame implements ActionListener, WindowStateLis
         playerStatisticsController = new PlayerStatisticsController(desktopPane);
         achievementHistoryController = new AchievementHistoryController(this);
 
+        if(ConfigService.getProperty("orderGamesListByLastPlayed").equals("1")) mnuiGamesOrderByDate.setSelected(true);
+        if(ConfigService.getProperty("viewGamesListOnlyInit").equals("1")) mnuiViewGamesInit.setSelected(true);
+        if(ConfigService.getProperty("viewGamesListHidden").equals("1")) mnuiGamesHidden.setSelected(true);
+
         setVisible(true);
     }
 
@@ -175,6 +179,14 @@ public class MainWindow extends JFrame implements ActionListener, WindowStateLis
         } else if (e.getSource() == mnuiHelpAbout) {
             @SuppressWarnings("unused")
             About about = new About(this, true);
+        } else if (e.getSource() == mnuiGamesOrderByDate) {
+            if(ConfigService.getProperty("orderGamesListByLastPlayed").equals("1")) ConfigService.setProperty("orderGamesListByLastPlayed", "0");
+            else ConfigService.setProperty("orderGamesListByLastPlayed", "1");
+            gamesList.refreshList();
+        } else if (e.getSource() == mnuiViewGamesInit) {
+
+        } else if (e.getSource() == mnuiGamesHidden) {
+
         } else if (e.getSource() == mnuiHelpConfig) {
             @SuppressWarnings("unused")
             ConfigController configController = new ConfigController(desktopPane);

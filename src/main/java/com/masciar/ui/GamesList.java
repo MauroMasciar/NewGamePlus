@@ -56,7 +56,10 @@ public class GamesList extends JInternalFrame implements ActionListener, ListSel
 		jlistGames.setCellRenderer(new GameRenderer());
 		
 		// TODO: Esto no debe ir aca, enviar a Services
-		Main.gameRepository.games_list.sort(Comparator.comparing(Game::getName, String.CASE_INSENSITIVE_ORDER));
+
+		if(ConfigService.getProperty("orderGamesListByLastPlayed").equals("1")) Main.gameRepository.games_list.sort(Comparator.comparing(Game::getLastPlayed, Comparator.nullsLast(Comparator.reverseOrder())));
+		else Main.gameRepository.games_list.sort(Comparator.comparing(Game::getName, String.CASE_INSENSITIVE_ORDER));
+
 		for(Game game : Main.gameRepository.games_list) { 
 			model.addElement(game); 
 		}
